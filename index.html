@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Washed Up</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Slideshow animation for 3 images - 12 second cycle (4s per image) */
+        @keyframes slideshow3 {
+            0%, 30% { opacity: 1; }
+            33%, 97% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+        .slideshow-3 img:nth-child(1) { animation: slideshow3 12s infinite; }
+        .slideshow-3 img:nth-child(2) { animation: slideshow3 12s infinite -8s; }
+        .slideshow-3 img:nth-child(3) { animation: slideshow3 12s infinite -4s; }
+
+        /* Slideshow animation for 2 images - 8 second cycle (4s per image) */
+        @keyframes slideshow2 {
+            0%, 45% { opacity: 1; }
+            50%, 95% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+        .slideshow-2 img:nth-child(1) { animation: slideshow2 8s infinite; }
+        .slideshow-2 img:nth-child(2) { animation: slideshow2 8s infinite -4s; }
+
+        /* Slideshow animation for 6 images - 24 second cycle (4s per image) */
+        @keyframes slideshow6 {
+            0%, 14% { opacity: 1; }
+            16.67%, 97% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+        .slideshow-6 img:nth-child(1) { animation: slideshow6 24s infinite; }
+        .slideshow-6 img:nth-child(2) { animation: slideshow6 24s infinite -20s; }
+        .slideshow-6 img:nth-child(3) { animation: slideshow6 24s infinite -16s; }
+        .slideshow-6 img:nth-child(4) { animation: slideshow6 24s infinite -12s; }
+        .slideshow-6 img:nth-child(5) { animation: slideshow6 24s infinite -8s; }
+        .slideshow-6 img:nth-child(6) { animation: slideshow6 24s infinite -4s; }
+
+        /* Stack images on top of each other */
+        .slideshow img {
+            position: absolute;
+            inset: 0;
+        }
+
+        /* Hide fallback text - it sits behind images */
+        .slideshow .fallback {
+            z-index: -1;
+        }
+    </style>
+</head>
+<body class="bg-gray-950 text-gray-100 min-h-screen font-sans">
+    <div class="container mx-auto px-4 py-16 max-w-6xl">
+        <!-- Header -->
+        <header class="text-center mb-16">
+            <h1 class="text-5xl md:text-6xl font-bold tracking-tight mb-4 bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
+                Washed Up
+            </h1>
+            <p class="text-gray-400 text-lg">Bloq does Web Dev</p>
+        </header>
+
+        <!-- Card Grid -->
+        <main class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+            <!-- Golf Card -->
+            <a href="https://golf.washedup.xyz"
+               class="group block bg-gray-900 rounded-2xl overflow-hidden shadow-lg shadow-black/20 hover:shadow-xl hover:shadow-black/30 transition-all duration-300 hover:-translate-y-1">
+                <div class="aspect-video bg-gray-800 overflow-hidden relative slideshow slideshow-6">
+                    <img src="images/golf-1.png" alt="Golf preview 1" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    <img src="images/golf-2.png" alt="Golf preview 2" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    <img src="images/golf-3.png" alt="Golf preview 3" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    <img src="images/golf-4.png" alt="Golf preview 4" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    <img src="images/golf-5.png" alt="Golf preview 5" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    <img src="images/golf-6.png" alt="Golf preview 6" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    <span class="absolute inset-0 flex items-center justify-center text-gray-600 text-4xl fallback">Golf</span>
+                </div>
+                <div class="p-6">
+                    <h2 class="text-xl font-semibold mb-2 group-hover:text-blue-400 transition-colors">Golf</h2>
+                    <p class="text-gray-400 text-sm">Track your rounds and improve your game</p>
+                </div>
+            </a>
+
+            <!-- Sports Betting Exchange Card -->
+            <a href="https://sbe.washedup.xyz"
+               class="group block bg-gray-900 rounded-2xl overflow-hidden shadow-lg shadow-black/20 hover:shadow-xl hover:shadow-black/30 transition-all duration-300 hover:-translate-y-1">
+                <div class="aspect-video bg-gray-800 overflow-hidden flex items-center justify-center">
+                    <span class="text-gray-500 text-2xl font-medium">Coming Soon</span>
+                </div>
+                <div class="p-6">
+                    <h2 class="text-xl font-semibold mb-2 group-hover:text-blue-400 transition-colors">Sports Betting Exchange</h2>
+                    <p class="text-gray-400 text-sm">Peer-to-peer sports betting platform</p>
+                </div>
+            </a>
+
+            <!-- Fantasy Card -->
+            <a href="https://fantasy.washedup.xyz"
+               class="group block bg-gray-900 rounded-2xl overflow-hidden shadow-lg shadow-black/20 hover:shadow-xl hover:shadow-black/30 transition-all duration-300 hover:-translate-y-1">
+                <div class="aspect-video bg-gray-800 overflow-hidden flex items-center justify-center">
+                    <span class="text-gray-500 text-2xl font-medium">Coming Soon</span>
+                </div>
+                <div class="p-6">
+                    <h2 class="text-xl font-semibold mb-2 group-hover:text-blue-400 transition-colors">Fantasy</h2>
+                    <p class="text-gray-400 text-sm">Fantasy sports leagues and competitions</p>
+                </div>
+            </a>
+
+            <!-- Library Card -->
+            <a href="https://library.washedup.xyz"
+               class="group block bg-gray-900 rounded-2xl overflow-hidden shadow-lg shadow-black/20 hover:shadow-xl hover:shadow-black/30 transition-all duration-300 hover:-translate-y-1">
+                <div class="aspect-video bg-gray-800 overflow-hidden relative slideshow slideshow-3">
+                    <img src="images/library-1.png" alt="Library preview 1" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    <img src="images/library-2.png" alt="Library preview 2" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    <img src="images/library-3.png" alt="Library preview 3" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    <span class="absolute inset-0 flex items-center justify-center text-gray-600 text-4xl fallback">Library</span>
+                </div>
+                <div class="p-6">
+                    <h2 class="text-xl font-semibold mb-2 group-hover:text-blue-400 transition-colors">Library</h2>
+                    <p class="text-gray-400 text-sm">Organize and manage your book collection</p>
+                </div>
+            </a>
+        </main>
+
+        <!-- Archived Sites Section -->
+        <section class="mt-20">
+            <h2 class="text-2xl font-semibold text-gray-400 mb-8 text-center">Archived Sites</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                <!-- Washed Up V1.0 Card -->
+                <a href="https://archive.washedup.xyz"
+                   class="group block bg-gray-900/50 rounded-2xl overflow-hidden shadow-lg shadow-black/20 hover:shadow-xl hover:shadow-black/30 transition-all duration-300 hover:-translate-y-1 opacity-75 hover:opacity-100">
+                    <div class="aspect-video bg-gray-800/50 overflow-hidden relative slideshow slideshow-3">
+                        <img src="images/archive-1.png" alt="Washed Up V1.0 preview 1" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        <img src="images/archive-2.png" alt="Washed Up V1.0 preview 2" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        <img src="images/archive-3.png" alt="Washed Up V1.0 preview 3" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        <span class="absolute inset-0 flex items-center justify-center text-gray-600 text-4xl fallback">V1.0</span>
+                    </div>
+                    <div class="p-6">
+                        <h2 class="text-xl font-semibold mb-2 group-hover:text-blue-400 transition-colors">Washed Up V1.0</h2>
+                        <p class="text-gray-400 text-sm">The original Washed Up landing page</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center mt-16 text-gray-600 text-sm">
+            <p>&copy; 2025 Washed Up</p>
+        </footer>
+    </div>
+</body>
+</html>
